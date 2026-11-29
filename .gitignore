@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+/backend/.bundle/
+/backend/config/master.key
+/backend/config/credentials/*.key
+/backend/log/
+/backend/public/frontend/
+/backend/tmp/
+/frontend/node_modules/
+/frontend/dist/
+/node_modules/
+/backend/project_docs/

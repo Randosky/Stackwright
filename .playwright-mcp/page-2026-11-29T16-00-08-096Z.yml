@@ -1,0 +1,38 @@
+- generic [ref=f2e3]:
+  - banner [ref=f2e4]:
+    - link "Stackwright" [ref=f2e5] [cursor=pointer]:
+      - /url: /
+    - button "Выйти" [ref=f2e25] [cursor=pointer]
+  - generic [ref=f2e6]:
+    - complementary [ref=f2e26]:
+      - navigation "Разделы Stackwright" [ref=f2e27]:
+        - link "Главная" [ref=f2e28] [cursor=pointer]:
+          - /url: /
+        - link "Дорожные карты" [ref=f2e29] [cursor=pointer]:
+          - /url: /catalog
+        - link "Путь во Fullstack" [ref=f2e30] [cursor=pointer]:
+          - /url: /paths/fullstack
+        - link "TaskFlow" [ref=f2e31] [cursor=pointer]:
+          - /url: /projects/taskflow
+        - link "Повторение" [ref=f2e32] [cursor=pointer]:
+          - /url: /review
+        - link "Мой прогресс" [ref=f2e33] [cursor=pointer]:
+          - /url: /progress
+        - link "Заметки" [ref=f2e34] [cursor=pointer]:
+          - /url: /notes
+        - link "Закладки" [ref=f2e35] [cursor=pointer]:
+          - /url: /bookmarks
+        - link "Профиль" [ref=f2e36] [cursor=pointer]:
+          - /url: /profile
+    - main [ref=f2e7]:
+      - generic [ref=f2e37]:
+        - heading "Дорожные карты" [level=1] [ref=f2e38]
+        - region "Backend-разработка" [ref=f2e39]:
+          - heading "Backend-разработка" [level=2] [ref=f2e40]
+          - paragraph [ref=f2e41]: Как сервер принимает запрос, хранит данные и возвращает ответ. Направление собирает темы, которые нужны, чтобы самостоятельно провести функцию от HTTP до базы данных.
+          - list [ref=f2e42]:
+            - listitem [ref=f2e43]:
+              - generic [ref=f2e44]:
+                - link "Путь во Fullstack" [ref=f2e45] [cursor=pointer]:
+                  - /url: /roadmaps/1
+                - paragraph [ref=f2e46]: Рекомендуемый маршрут от устройства HTTP к собственному приложению TaskFlow. Знакомые frontend-темы можно отмечать как уже известные и возвращаться к ним позже. Порядок помогает, но не закрывает материалы.

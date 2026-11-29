@@ -1,0 +1,13 @@
+# Сборка, отчёты и lock-файл
+dist/
+sourcemaps/
+coverage/
+stats.html
+pnpm-lock.yaml
+
+# Документы: таблицы и разметку правим вручную
+docs/
+*.md
+
+# Lock-файл Yarn Stackwright
+yarn.lock

@@ -1,0 +1,6 @@
+slug: http-messages
+direction: backend
+title: Сообщение HTTP
+level: fundamentals
+change_summary: Первая редакция темы о запросе и ответе HTTP.
+significance: addition

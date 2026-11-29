@@ -1,0 +1,50 @@
+name: stackwright-production
+
+services:
+  db:
+    image: postgres:18.7-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: stackwright
+      POSTGRES_PASSWORD: ${STACKWRIGHT_PROD_DB_PASSWORD:?Set STACKWRIGHT_PROD_DB_PASSWORD}
+      POSTGRES_DB: stackwright_production
+    volumes:
+      - postgres-prod:/var/lib/postgresql
+    networks:
+      - database
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  backend:
+    build:
+      context: .
+      target: production
+    init: true
+    restart: unless-stopped
+    environment:
+      APP_ALLOWED_HOSTS: "${STACKWRIGHT_BIND_IP:-127.0.0.1},${STACKWRIGHT_ALLOWED_HOSTS:-}"
+      DATABASE_PASSWORD: ${STACKWRIGHT_PROD_DB_PASSWORD:?Set STACKWRIGHT_PROD_DB_PASSWORD}
+      SECRET_KEY_BASE: ${STACKWRIGHT_SECRET_KEY_BASE:?Set STACKWRIGHT_SECRET_KEY_BASE}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${STACKWRIGHT_BIND_IP:-127.0.0.1}:${STACKWRIGHT_PROD_PORT:-3000}:3000"
+    networks:
+      - default
+      - database
+    healthcheck:
+      test: ["CMD", "ruby", "-rnet/http", "-e", "exit Net::HTTP.get_response(URI('http://127.0.0.1:3000/up')).is_a?(Net::HTTPSuccess)"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+
+networks:
+  database:
+    internal: true
+
+volumes:
+  postgres-prod:

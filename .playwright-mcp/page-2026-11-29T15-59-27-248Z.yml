@@ -1,0 +1,38 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - link "Stackwright" [ref=e5] [cursor=pointer]:
+      - /url: /
+    - button "Выйти" [ref=e22] [cursor=pointer]
+  - generic [ref=e6]:
+    - complementary [ref=e23]:
+      - navigation "Разделы Stackwright" [ref=e24]:
+        - link "Главная" [ref=e25] [cursor=pointer]:
+          - /url: /
+        - link "Дорожные карты" [ref=e26] [cursor=pointer]:
+          - /url: /catalog
+        - link "Путь во Fullstack" [ref=e27] [cursor=pointer]:
+          - /url: /paths/fullstack
+        - link "TaskFlow" [ref=e28] [cursor=pointer]:
+          - /url: /projects/taskflow
+        - link "Повторение" [ref=e29] [cursor=pointer]:
+          - /url: /review
+        - link "Мой прогресс" [ref=e30] [cursor=pointer]:
+          - /url: /progress
+        - link "Заметки" [ref=e31] [cursor=pointer]:
+          - /url: /notes
+        - link "Закладки" [ref=e32] [cursor=pointer]:
+          - /url: /bookmarks
+        - link "Профиль" [ref=e33] [cursor=pointer]:
+          - /url: /profile
+        - link "Администрирование" [ref=e34] [cursor=pointer]:
+          - /url: /admin
+        - link "Контент" [ref=e35] [cursor=pointer]:
+          - /url: /admin/content
+        - link "Changelog" [ref=e36] [cursor=pointer]:
+          - /url: /admin/changelog
+        - link "To-do" [ref=e37] [cursor=pointer]:
+          - /url: /admin/todo
+    - main [ref=e7]:
+      - generic [ref=e38]:
+        - heading "Дорожные карты" [level=1] [ref=e39]
+        - paragraph [ref=e40]: Опубликованных карт пока нет.

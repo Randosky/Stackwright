@@ -1,0 +1,33 @@
+.dashboard {
+  max-width: 55rem;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: var(--space-3);
+  margin-block: var(--space-4);
+}
+
+.metric {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+
+  dt {
+    color: var(--color-muted);
+  }
+
+  dd {
+    margin: 0;
+    font: 700 2rem / 1.1 var(--font-mono);
+  }
+}
+
+.recent {
+  margin-top: var(--space-5);
+}

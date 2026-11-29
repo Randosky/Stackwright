@@ -1,0 +1,51 @@
+slug: http-service
+title: Сообщение для списка задач
+description: >
+  Перед Ruby и Rails зафиксировать, как клиент попросит список задач и какой
+  ответ считает успехом.
+topic_slugs:
+  - http-messages
+knowledge:
+  - Стартовая строка, заголовки и тело — разные части сообщения.
+  - Код состояния читается из строки состояния.
+  - GET /tasks описывает чтение списка, а не его изменение.
+requirements: >
+  В заметке или файле своего будущего репозитория TaskFlow записаны пример
+  запроса и пример ответа для чтения списка задач.
+acceptance:
+  - id: request
+    text: Запрос содержит GET /tasks, версию HTTP и заголовок Host.
+  - id: response
+    text: Ответ содержит 200 и JSON-массив.
+testing_notes: >
+  Сверь запись со спецификацией сообщения. Сервер запускать не нужно.
+  Достаточно показать текст обоих сообщений.
+checklist:
+  - id: request-recorded
+    text: Пример запроса записан.
+  - id: response-recorded
+    text: Пример ответа записан.
+hints:
+  - level: 1
+    body: Раздели работу на два сообщения. Сначала запрос клиента, потом ответ сервера.
+  - level: 2
+    body: Путь ресурса в этом этапе — /tasks. Метод чтения — GET.
+  - level: 3
+    body: Host можно указать как taskflow.local. Это имя в примере, не адрес платформы.
+  - level: 4
+    body: У ответа есть строка состояния и заголовок Content-Type со значением application/json.
+  - level: 5
+    body: Пустой список — это тоже успешный ответ. Тело тогда равно [].
+reference: |
+  GET /tasks HTTP/1.1
+  Host: taskflow.local
+
+  HTTP/1.1 200 OK
+  Content-Type: application/json
+
+  []
+source_urls:
+  - https://www.rfc-editor.org/rfc/rfc9110.html
+  - https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Messages
+change_summary: Первая контрольная точка TaskFlow фиксирует контракт чтения списка задач.
+significance: addition

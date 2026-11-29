@@ -1,0 +1,80 @@
+name: stackwright
+
+services:
+  db:
+    image: postgres:18.7-bookworm
+    environment:
+      POSTGRES_USER: stackwright
+      POSTGRES_PASSWORD: ${STACKWRIGHT_DEV_DB_PASSWORD:-stackwright-local-dev}
+      POSTGRES_DB: stackwright_development
+    volumes:
+      - postgres-dev:/var/lib/postgresql
+    networks:
+      - database
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  backend:
+    build:
+      context: .
+      target: backend-development
+    init: true
+    user: "${STACKWRIGHT_UID:-1000}:${STACKWRIGHT_GID:-1000}"
+    environment:
+      APP_ALLOWED_HOSTS: "${STACKWRIGHT_BIND_IP:-127.0.0.1},${STACKWRIGHT_ALLOWED_HOSTS:-}"
+      DATABASE_PASSWORD: ${STACKWRIGHT_DEV_DB_PASSWORD:-stackwright-local-dev}
+      HOME: /tmp
+      VITE_DEV_PORT: ${STACKWRIGHT_VITE_PORT:-${STACKWRIGHT_DEV_PORT:-5173}}
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./backend:/rails
+      - ./content:/rails/content
+      - ./CHANGELOG.md:/rails/project_docs/CHANGELOG.md:ro
+      - ./TODO.md:/rails/project_docs/TODO.md:ro
+    ports:
+      - "${STACKWRIGHT_BIND_IP:-127.0.0.1}:${STACKWRIGHT_RAILS_PORT:-3000}:3000"
+    networks:
+      - default
+      - database
+    healthcheck:
+      test: ["CMD", "ruby", "-rnet/http", "-e", "exit Net::HTTP.get_response(URI('http://127.0.0.1:3000/up')).is_a?(Net::HTTPSuccess)"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+
+  frontend:
+    build:
+      context: .
+      target: frontend-development
+    init: true
+    environment:
+      APP_ALLOWED_HOSTS: "${STACKWRIGHT_BIND_IP:-127.0.0.1},${STACKWRIGHT_ALLOWED_HOSTS:-}"
+      RAILS_PUBLIC_PORT: ${STACKWRIGHT_RAILS_PORT:-3000}
+    volumes:
+      - ./frontend/src:/frontend/src:ro
+      - ./frontend/index.html:/frontend/index.html:ro
+      - ./frontend/vite.config.ts:/frontend/vite.config.ts:ro
+    ports:
+      - "${STACKWRIGHT_BIND_IP:-127.0.0.1}:${STACKWRIGHT_VITE_PORT:-${STACKWRIGHT_DEV_PORT:-5173}}:5173"
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - --input-type=module
+        - -e
+        - "const response = await fetch('http://127.0.0.1:5173/@vite/client'); if (!response.ok) process.exitCode = 1"
+      interval: 5s
+      timeout: 4s
+      retries: 12
+
+networks:
+  database:
+    internal: true
+
+volumes:
+  postgres-dev:

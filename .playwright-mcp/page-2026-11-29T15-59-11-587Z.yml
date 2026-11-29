@@ -1,0 +1,6 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - link "Stackwright" [ref=e5] [cursor=pointer]:
+      - /url: /
+  - main [ref=e7]:
+    - status [ref=e8]: Загрузка сеанса

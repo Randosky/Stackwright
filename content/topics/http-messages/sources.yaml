@@ -1,0 +1,24 @@
+- url: https://www.rfc-editor.org/rfc/rfc9110.html
+  title: RFC 9110 HTTP Semantics
+  description: Действующая спецификация семантики HTTP. Её разделы описывают сообщения, методы и коды состояния.
+  kind: required
+  language: en
+  checked_on: "2026-11-29"
+- url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview
+  title: MDN. An overview of HTTP
+  description: Краткое устройство протокола и место запроса и ответа в обмене клиента с сервером.
+  kind: required
+  language: en
+  checked_on: "2026-11-29"
+- url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Messages
+  title: MDN. HTTP messages
+  description: Стартовая строка, заголовки и тело сообщения на примерах.
+  kind: required
+  language: en
+  checked_on: "2026-11-29"
+- url: https://developer.mozilla.org/ru/docs/Web/HTTP/Guides/Messages
+  title: MDN. HTTP-сообщения
+  description: Русская версия того же руководства по структуре сообщения.
+  kind: recommended
+  language: ru
+  checked_on: "2026-11-29"

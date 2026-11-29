@@ -1,0 +1,12 @@
+slug: fullstack
+direction: backend
+title: Путь во Fullstack
+description: >
+  Рекомендуемый маршрут от устройства HTTP к собственному приложению TaskFlow.
+  Знакомые frontend-темы можно отмечать как уже известные и возвращаться к ним
+  позже. Порядок помогает, но не закрывает материалы.
+topics:
+  - http-messages
+edges: []
+change_summary: Первая опубликованная тема маршрута — сообщение HTTP.
+significance: addition

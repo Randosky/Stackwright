@@ -1,0 +1,22 @@
+stages:
+  - test
+
+content:
+  stage: test
+  image: ruby:3.4.13-slim-bookworm
+  services:
+    - name: postgres:18.7-bookworm
+      alias: db
+  variables:
+    POSTGRES_USER: stackwright
+    POSTGRES_PASSWORD: stackwright-ci
+    POSTGRES_DB: stackwright_test
+    DATABASE_HOST: db
+    DATABASE_USER: stackwright
+    DATABASE_PASSWORD: stackwright-ci
+    RAILS_ENV: test
+  before_script:
+    - apt-get update && apt-get install -y --no-install-recommends build-essential libpq-dev
+    - cd backend && bundle install
+  script:
+    - cd backend && bin/rails db:prepare content:validate
