@@ -1,0 +1,38 @@
+slug: lab-db-startup
+kind: lab
+title: Первый запуск нестабилен
+summary: Сопоставь хронологию запуска контейнеров с ошибкой подключения.
+body: |
+  После чистого запуска Rails иногда сразу завершается. При ручном повторе тот же образ работает. Ниже фрагменты учебного журнала с относительным временем.
+related:
+  - compose-readiness
+  - readiness-check
+  - taskflow-evolution
+data:
+  symptoms:
+    - На существующем volume сбой встречается редко.
+    - После повторного запуска Rails соединяется с БД.
+  expected: На первом запуске база готова к сетевому подключению до подготовки схемы Rails.
+  evidence:
+    - title: Лог Rails
+      body: '1 с: PG::ConnectionBad — connection refused на db:5432'
+    - title: Лог базы
+      body: |-
+        0 с: создание data directory
+        8 с: database system is ready to accept connections
+    - title: Compose
+      body: 'backend.depends_on: [db]'
+  hints:
+    - Что именно гарантирует краткая форма depends_on?
+    - Какая проверка может дождаться TCP-подключения к PostgreSQL?
+  choices:
+    - label: Настроить pg_isready и service_healthy
+      feedback: Верно. Compose дождётся здорового состояния DB при запуске; сбои после запуска всё равно обрабатывает
+        приложение.
+      correct: true
+    - label: Подставить localhost вместо имени db
+      feedback: Внутри Rails-контейнера localhost указывает на сам Rails-контейнер.
+      correct: false
+    - label: Дописывать фиксированный sleep 10
+      feedback: Пауза не проверяет готовность и ненадёжна при разной скорости запуска.
+      correct: false

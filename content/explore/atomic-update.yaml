@@ -1,0 +1,16 @@
+slug: atomic-update
+kind: term
+title: Атомарное обновление
+summary: Одна операция изменения данных, которая не оставляет промежуточной записи.
+body: |
+  Выражение `SET done_count = done_count + 1` переносит чтение текущего значения и изменение в одну SQL-команду. Если операция также обновляет задачу, обе записи нужно связать одной транзакцией и определить защиту от повторной обработки.
+related:
+  - lab-concurrent-update
+  - sql-query-plan
+  - taskflow-evolution
+data:
+  aliases:
+    - atomic update
+    - атомарный инкремент
+  sources:
+    - https://www.postgresql.org/docs/18/transaction-iso.html

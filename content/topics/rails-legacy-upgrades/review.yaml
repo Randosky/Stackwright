@@ -1,0 +1,3 @@
+- id: explain
+  kind: question
+  prompt: Почему обновление версии Rails и переключение config.load_defaults полезно проверять раздельно?

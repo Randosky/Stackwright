@@ -1,0 +1,18 @@
+- url: https://www.postgresql.org/docs/18/using-explain.html
+  title: PostgreSQL 18. Using EXPLAIN
+  description: Оценки плана, фактическая работа и статистика буферов.
+  kind: required
+  language: en
+  checked_on: '2026-11-30'
+- url: https://www.postgresql.org/docs/18/indexes-multicolumn.html
+  title: PostgreSQL 18. Multicolumn Indexes
+  description: Поведение индексов с несколькими столбцами.
+  kind: required
+  language: en
+  checked_on: '2026-11-30'
+- url: https://www.postgresql.org/docs/18/transaction-iso.html
+  title: PostgreSQL 18. Transaction Isolation
+  description: Снимки данных и поведение параллельных операций.
+  kind: recommended
+  language: en
+  checked_on: '2026-11-30'

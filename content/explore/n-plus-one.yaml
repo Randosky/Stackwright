@@ -1,0 +1,16 @@
+slug: n-plus-one
+kind: term
+title: Запросы N+1
+summary: Один запрос списка и до одного запроса ассоциации для каждого элемента.
+body: |
+  В рендере списка задач `task.project.name` может читать проект отдельным SQL. Сначала измерь запросы, затем предзагрузи проект. Если нужен только счётчик, заранее загружать полные связанные записи может быть лишним.
+related:
+  - active-record-loading
+  - lab-task-list-queries
+  - sql-query-plan
+data:
+  aliases:
+    - N+1
+    - N плюс один
+  sources:
+    - https://guides.rubyonrails.org/v8.1/active_record_querying.html

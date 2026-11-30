@@ -1,0 +1,6 @@
+slug: redis-cache-aside
+direction: backend
+title: Кеширование сводки в Redis
+level: engineering
+change_summary: Добавлена тема «Кеширование сводки в Redis».
+significance: addition

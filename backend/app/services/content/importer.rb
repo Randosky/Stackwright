@@ -22,6 +22,7 @@ module Content
         import_topics(package, conflicts)
         import_roadmaps(package, conflicts)
         import_milestones(package, conflicts)
+        import_explore(package, conflicts)
         raise ImportError.new("Импорт остановлен из-за конфликта редакций", conflicts:) if conflicts.any?
       end
       package
@@ -31,8 +32,7 @@ module Content
       attr_reader :author, :root, :force, :only
 
       def selected?(kind, slug)
-        list = only[kind]
-        list.blank? || list.include?(slug)
+        only.empty? || Array(only[kind]).include?(slug)
       end
 
       def forced?(kind, slug)
@@ -90,6 +90,18 @@ module Content
           apply_revision(milestone, attributes, conflicts, "milestone", record.slug) do
             Content::Checksum.milestone(milestone_payload(record))
           end
+        end
+      end
+
+      def import_explore(package, conflicts)
+        package.explore.each do |record|
+          next unless selected?("explore", record.slug)
+
+          item = ExploreItem.find_or_create_by!(slug: record.slug)
+          attributes = record.content_payload.except("slug").symbolize_keys.merge(
+            origin: "import", base_checksum: record.based_on_checksum
+          )
+          apply_revision(item, attributes, conflicts, "explore", record.slug) { record.content_checksum }
         end
       end
 

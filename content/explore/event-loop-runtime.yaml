@@ -1,0 +1,52 @@
+slug: event-loop-runtime
+kind: simulation
+title: Очереди браузера
+summary: Проследи порядок синхронного кода, microtask и callback таймера.
+body: |
+  Сценарий соответствует одному скрипту браузера. Он сначала печатает A, ставит microtask M и таймер T, затем печатает B. Считай таймер готовым к моменту выбора следующей задачи.
+
+  По шагам посмотри, когда освобождается стек и когда выполняется microtask. Реальный браузер также решает, когда обновлять отображение.
+related:
+  - microtask
+  - lab-stale-response
+  - history-js-modules
+data:
+  initial: script
+  states:
+    - id: script
+      title: Текущий скрипт
+      detail: Скрипт уже записал A, затем планирует два callback.
+      values:
+        Стек: script
+        Вывод: A
+      actions:
+        - label: Поставить microtask и таймер
+          target: queued
+    - id: queued
+      title: Очереди заполнены
+      detail: Таймер с нулевой задержкой ждёт отдельную задачу. Синхронный B выполняется сейчас.
+      values:
+        Microtask: M
+        Таймер: T
+        Вывод: A B
+      actions:
+        - label: Завершить текущую задачу
+          target: checkpoint
+    - id: checkpoint
+      title: Контрольная точка microtask
+      detail: После освобождения стека прежде следующей задачи выполняется M.
+      values:
+        Microtask: —
+        Таймер: T
+        Вывод: A B M
+      actions:
+        - label: Выполнить callback таймера
+          target: timer
+    - id: timer
+      title: Следующая задача
+      detail: Браузер вызвал T. Итоговый порядок отражает разные очереди.
+      values:
+        Вывод: A B M T
+      actions:
+        - label: Повторить
+          target: script

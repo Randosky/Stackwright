@@ -1,0 +1,13 @@
+slug: frontend-runtime
+direction: frontend
+title: Браузер и асинхронные данные
+description: Разбери порядок выполнения кода, затем проверь актуальность ответа в React.
+topics:
+  - browser-event-loop
+  - react-request-race
+edges:
+  - from: browser-event-loop
+    to: react-request-race
+    kind: required
+change_summary: Добавлена карта выполнения кода и обработки запросов в браузере.
+significance: addition

@@ -1,0 +1,42 @@
+slug: postgresql-explain
+kind: simulation
+title: Выбор плана PostgreSQL
+summary: Посмотри, как объём результата влияет на выбор сканирования.
+body: |
+  Таблица задач содержит 100 000 строк. На `project_id` построен B-tree. Разные значения дают очень разную долю таблицы. План в этой модели иллюстративный: реальный выбор зависит от статистики, стоимости операций и конфигурации.
+related:
+  - sql-query-plan
+  - lab-concurrent-update
+  - taskflow-evolution
+data:
+  initial: choose
+  states:
+    - id: choose
+      title: Один индекс, два фильтра
+      detail: Запрос читает задачи одного проекта. Выбери распределение строк.
+      values:
+        Таблица: tasks
+        Индекс: tasks(project_id)
+      actions:
+        - label: Редкий проект
+          target: rare
+        - label: Проект с большинством задач
+          target: common
+    - id: rare
+      title: Малая доля строк
+      detail: В этом примере поиск по индексу позволяет недорого найти и прочитать несколько строк.
+      values:
+        План: Index Scan
+        Строки: 8 из 100 000
+      actions:
+        - label: Сменить фильтр
+          target: common
+    - id: common
+      title: Большая доля строк
+      detail: В примере последовательное чтение обходится дешевле, чем множество обращений к строкам через индекс.
+      values:
+        План: Seq Scan
+        Строки: 80 000 из 100 000
+      actions:
+        - label: Сменить фильтр
+          target: rare

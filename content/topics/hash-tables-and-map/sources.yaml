@@ -1,0 +1,18 @@
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map
+  title: MDN. Map
+  description: API Map, ключи, порядок добавления и оценка доступа.
+  kind: required
+  language: en
+  checked_on: '2026-11-30'
+- url: https://tc39.es/ecma262/multipage/keyed-collections.html#sec-map-objects
+  title: ECMAScript. Map Objects
+  description: Требования стандарта к реализации коллекции Map.
+  kind: required
+  language: en
+  checked_on: '2026-11-30'
+- url: https://opendatastructures.org/ods-java/5_Hash_Tables.html
+  title: Open Data Structures. Hash Tables
+  description: Принципы хеширования и обработка коллизий.
+  kind: recommended
+  language: en
+  checked_on: '2026-11-30'

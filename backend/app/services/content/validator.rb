@@ -15,6 +15,8 @@ module Content
       list.concat(package.topics.flat_map { |record| topic_errors(record) })
       list.concat(package.roadmaps.flat_map { |record| roadmap_errors(record) })
       list.concat(package.milestones.flat_map { |record| milestone_errors(record) })
+      list.concat(package.explore.flat_map { |record| explore_errors(record) })
+      list.concat(explore_link_errors)
       list.concat(dependency_cycles)
       list
     end
@@ -23,7 +25,7 @@ module Content
       attr_reader :package
 
       def duplicate_slugs
-        %i[directions topics roadmaps milestones].flat_map do |collection|
+        %i[directions topics roadmaps milestones explore].flat_map do |collection|
           slugs = package.public_send(collection).map(&:slug)
           slugs.tally.select { |_slug, count| count > 1 }.keys.map { |slug| "Повторяется slug #{collection}: #{slug}" }
         end
@@ -80,6 +82,23 @@ module Content
         errors << "#{label}: нет тем #{missing.join(', ')}" if missing.any?
         errors.concat(checksum_errors(label, record.checksum, milestone_checksum(record)))
         errors
+      end
+
+      def explore_errors(record)
+        label = "Материал #{record.slug}"
+        failures = ExploreValidator.new(record.content_payload).errors.map { |error| "#{label}: #{error}" }
+        return failures if failures.any?
+
+        checksum_errors(label, record.checksum, record.content_checksum)
+      end
+
+      def explore_link_errors
+        links = package.explore.flat_map { |record| Array(record.related).grep(String) }
+        external = links.uniq - package.explore.map(&:slug)
+        return [] if external.empty?
+
+        published = ExploreItem.where(slug: external, id: ExploreRevision.published.select(:explore_item_id)).pluck(:slug)
+        (external - published).map { |slug| "Материал в related не найден: #{slug}" }
       end
 
       def exercise_errors(label, exercises)

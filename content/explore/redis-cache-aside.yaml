@@ -1,0 +1,52 @@
+slug: redis-cache-aside
+kind: simulation
+title: Кеш TaskFlow и TTL
+summary: Сравни промах, повторное чтение и истечение срока жизни ключа.
+body: |
+  TaskFlow хранит временную сводку задач в Redis по схеме cache-aside. При промахе приложение читает PostgreSQL и заполняет кеш. TTL ограничивает время жизни записи. Сброс после изменения данных — отдельное действие приложения.
+related:
+  - cache-ttl
+  - lab-stale-cache
+  - taskflow-evolution
+data:
+  initial: miss
+  states:
+    - id: miss
+      title: Ключ отсутствует
+      detail: Первое чтение сводки вызывает запрос к PostgreSQL.
+      values:
+        Redis: miss
+        Запросы к БД: '1'
+      actions:
+        - label: Сохранить сводку с TTL 60 секунд
+          target: hit
+    - id: hit
+      title: Ключ существует
+      detail: Повторное чтение берёт сводку из Redis, пока она доступна.
+      values:
+        Redis: hit
+        TTL: 60 секунд в начале шага
+        Запросы к БД: '1'
+      actions:
+        - label: Дождаться истечения TTL
+          target: expired
+        - label: Удалить ключ после изменения задачи
+          target: invalidated
+    - id: expired
+      title: Срок истёк
+      detail: Следующее чтение получит промах и заново запросит данные из PostgreSQL.
+      values:
+        Redis: miss
+        Запросы к БД: 2 после чтения
+      actions:
+        - label: Начать новый цикл
+          target: miss
+    - id: invalidated
+      title: Ключ удалён
+      detail: Приложение удалило старую сводку после фиксации изменений в БД.
+      values:
+        Redis: miss
+        Причина: инвалидация
+      actions:
+        - label: Начать новый цикл
+          target: miss

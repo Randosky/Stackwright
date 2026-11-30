@@ -88,6 +88,8 @@ const ExerciseBlock = ({ topicId, exercise }: { topicId: number; exercise: Exerc
 
   return (
     <section
+      id={`exercise-${exercise.id}`}
+      tabIndex={-1}
       className={styles.surface}
       aria-labelledby={`exercise-${current.id}`}
     >

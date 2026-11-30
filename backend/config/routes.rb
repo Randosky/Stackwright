@@ -20,6 +20,8 @@ Rails.application.routes.draw do
     resource :recommendations, only: :show
     get "paths/fullstack", to: "paths#fullstack"
     get "projects/taskflow", to: "projects#taskflow"
+    get "explore", to: "explore#index"
+    get "explore/search", to: "explore#search"
     resources :milestones, only: [], param: :slug do
       resource :progress, only: :update, controller: "milestone_progresses"
       post :hints, to: "milestone_progresses#hint"
@@ -41,6 +43,10 @@ Rails.application.routes.draw do
   end
 
   %w[login register profile catalog progress notes bookmarks review paths/fullstack projects/taskflow roadmaps/:id topics/:id].each do |path|
+    get path, to: "home#show"
+  end
+
+  %w[explore explore/search explore/:kind explore/:kind/:slug sandbox].each do |path|
     get path, to: "home#show"
   end
 

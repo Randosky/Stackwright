@@ -1,0 +1,17 @@
+slug: history-js-modules
+kind: history
+title: От отдельных скриптов к JavaScript-модулям
+summary: Зачем браузеру понадобились явные импорты и экспорты.
+body: |
+  Приложения с отдельными script-тегами часто полагались на порядок подключения и общие глобальные переменные. ECMAScript-модули выражают зависимости явно. Браузер и инструменты могут строить граф импортов, который Vite использует в разработке. В production проект может отдельно собирать оптимизированный набор ресурсов.
+related:
+  - event-loop-runtime
+  - taskflow-evolution
+data:
+  aliases:
+    - ESM
+    - ECMAScript modules
+  sources:
+    - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules
+    - https://tc39.es/ecma262/multipage/ecmascript-language-scripts-and-modules.html#sec-modules
+    - https://vite.dev/guide/why.html

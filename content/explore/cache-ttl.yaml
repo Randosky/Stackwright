@@ -1,0 +1,15 @@
+slug: cache-ttl
+kind: term
+title: TTL кеша
+summary: Срок жизни записи кеша до её истечения.
+body: |
+  TTL ограничивает время жизни заполненной записи. После записи нового статуса задачи может потребоваться явно удалить ключ сводки, если ждать истечения TTL нельзя. Ключ с истёкшим сроком при чтении считается отсутствующим.
+related:
+  - redis-cache-aside
+  - lab-stale-cache
+data:
+  aliases:
+    - time to live
+    - срок годности кеша
+  sources:
+    - https://redis.io/docs/latest/commands/expire/

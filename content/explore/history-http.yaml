@@ -1,0 +1,19 @@
+slug: history-http
+kind: history
+title: Как менялся транспорт HTTP
+summary: От HTTP/1.0 к HTTP/2 и HTTP/3 при сохранении семантики запроса.
+body: |
+  HTTP/1.0 закрепил модель запроса с методом и ответа со статусом. HTTP/2 добавил фреймы и несколько потоков на одном соединении, а HTTP/3 перенёс обмен на QUIC. Для TaskFlow смысл `GET /tasks` остаётся тем же; меняется способ доставки.
+related:
+  - http-status
+  - http-lifecycle
+data:
+  aliases:
+    - HTTP/1.0
+    - HTTP/2
+    - HTTP/3
+  sources:
+    - https://www.rfc-editor.org/rfc/rfc1945.html
+    - https://www.rfc-editor.org/rfc/rfc9110.html
+    - https://www.rfc-editor.org/rfc/rfc9113.html
+    - https://www.rfc-editor.org/rfc/rfc9114.html

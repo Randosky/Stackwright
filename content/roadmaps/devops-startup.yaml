@@ -1,0 +1,13 @@
+slug: devops-startup
+direction: devops
+title: Локальный запуск зависимостей
+description: Проверь сетевой адрес базы и её готовность до старта Rails.
+topics:
+  - http-messages
+  - compose-service-readiness
+edges:
+  - from: http-messages
+    to: compose-service-readiness
+    kind: required
+change_summary: Добавлена карта первого запуска Rails и PostgreSQL через Compose.
+significance: addition

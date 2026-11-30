@@ -1,0 +1,9 @@
+slug: cs-data-structures
+direction: computer-science
+title: Структуры данных в приложении
+description: Разберись, когда стоит построить индекс по ключу для уже загруженных данных.
+topics:
+  - hash-tables-and-map
+edges: []
+change_summary: Добавлена карта прикладных структур данных.
+significance: addition

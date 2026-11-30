@@ -1,0 +1,61 @@
+slug: http-lifecycle
+kind: simulation
+title: Путь запроса HTTP
+summary: Проследи путь запроса TaskFlow от клиента до Rails и PostgreSQL.
+body: |
+  Контракт один: чтение `GET /tasks`. Модель начинает с готового HTTP-соединения, чтобы сосредоточиться на ответственности компонентов. DNS и TLS здесь опущены.
+
+  Ветка с кодом 503 показывает осознанное решение API при подтверждённой временной недоступности зависимости. Такое поведение нужно спроектировать и проверить отдельно.
+related:
+  - http-status
+  - taskflow-evolution
+  - compose-readiness
+data:
+  initial: client
+  states:
+    - id: client
+      title: Браузер
+      detail: Клиент отправляет GET /tasks с ожиданием JSON.
+      values:
+        Метод: GET
+        Путь: /tasks
+      actions:
+        - label: Пройти к прокси
+          target: proxy
+    - id: proxy
+      title: Обратный прокси
+      detail: Прокси сопоставляет хост и переадресует запрос к Rails.
+      values:
+        Публичный origin: https://taskflow.example.test
+      actions:
+        - label: Передать запрос Rails
+          target: controller
+    - id: controller
+      title: Rails
+      detail: Маршрут выбирает действие, которое запрашивает задачи текущего пользователя.
+      values:
+        Действие: TasksController#index
+        Хранилище: PostgreSQL
+      actions:
+        - label: Выполнить запрос к БД
+          target: success
+        - label: Смоделировать недоступность БД
+          target: unavailable
+    - id: success
+      title: Успешный ответ
+      detail: Rails сериализует результат. Пустой массив всё равно считается успешным чтением.
+      values:
+        Статус: '200'
+        Тело: '[]'
+      actions:
+        - label: Вернуться к началу
+          target: client
+    - id: unavailable
+      title: Временная недоступность
+      detail: API возвращает 503 согласно своему контракту и пишет технические подробности в журнал.
+      values:
+        Статус: '503'
+        Тело: '{"error":"service unavailable"}'
+      actions:
+        - label: Восстановить зависимость
+          target: controller

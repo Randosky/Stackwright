@@ -1,0 +1,3 @@
+- id: explain
+  kind: question
+  prompt: Почему проверка response.ok нужна даже после успешного await fetch()?

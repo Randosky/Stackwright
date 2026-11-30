@@ -1,0 +1,139 @@
+slug: taskflow-evolution
+kind: architecture
+title: Как растёт архитектура TaskFlow
+summary: Сравни пять этапов от учебного HTTP до Redis и фоновых задач.
+body: |
+  TaskFlow — учебный проект, который ты собираешь сам. Ниже возможные этапы эволюции. Сначала сохраняй контракт чтения, затем добавляй границы по одной и перепроверяй сценарии.
+
+  Практика — сравни этапы «Rails + PostgreSQL» и «Браузер + API». Укажи, кто отвечает за отрисовку и где остаётся проверка прав. Для последнего этапа объясни, как потеря кеша отличается от остановки обработчика.
+related:
+  - http-lifecycle
+  - compose-readiness
+  - redis-cache-aside
+  - lab-concurrent-update
+data:
+  stages:
+    - title: Контракт HTTP
+      reason: Фиксируем запрос и успешный ответ, чтобы будущий код имел проверяемую границу.
+      nodes:
+        - id: client
+          label: Клиент
+          detail: Запрашивает список задач и получает представление.
+        - id: contract
+          label: HTTP-контракт
+          detail: Пример сообщения и форма JSON определены в контрольной точке.
+      edges:
+        - from: client
+          to: contract
+          label: GET /tasks и 200
+    - title: Rails и память процесса
+      reason: Заменяем текстовый пример работающим маршрутом. Память процесса достаточна для первых проверок, данные
+        пропадают при перезапуске.
+      nodes:
+        - id: client
+          label: Клиент
+          detail: Запрашивает список задач и получает представление.
+        - id: rails
+          label: Rails
+          detail: Сопоставляет маршрут, проверяет права и формирует ответ.
+        - id: memory
+          label: Память процесса
+          detail: Временный список задач первого прототипа.
+      edges:
+        - from: client
+          to: rails
+          label: GET /tasks
+        - from: rails
+          to: memory
+          label: Чтение коллекции
+    - title: Rails + PostgreSQL
+      reason: Добавляем сохраняемые данные, ограничения и транзакции. Контракт чтения сохраняется.
+      nodes:
+        - id: client
+          label: Клиент
+          detail: Запрашивает список задач и получает представление.
+        - id: rails
+          label: Rails
+          detail: Сопоставляет маршрут, проверяет права и формирует ответ.
+        - id: postgresql
+          label: PostgreSQL
+          detail: Хранит задачи и применяет ограничения целостности.
+      edges:
+        - from: client
+          to: rails
+          label: GET /tasks
+        - from: rails
+          to: postgresql
+          label: SQL через Active Record
+    - title: Браузер + API
+      reason: Переносим работу с состоянием интерфейса в React. Rails по-прежнему определяет разрешённые действия
+        и возвращает JSON.
+      nodes:
+        - id: client
+          label: React в браузере
+          detail: Загружает данные, показывает состояния запроса и сохраняет ввод пользователя.
+        - id: proxy
+          label: Обратный прокси
+          detail: Принимает публичный HTTP-трафик и маршрутизирует запросы.
+        - id: rails
+          label: Rails
+          detail: Сопоставляет маршрут, проверяет права и формирует ответ.
+        - id: postgresql
+          label: PostgreSQL
+          detail: Хранит задачи и применяет ограничения целостности.
+      edges:
+        - from: client
+          to: proxy
+          label: HTTPS и JSON
+        - from: proxy
+          to: rails
+          label: HTTP
+        - from: rails
+          to: postgresql
+          label: SQL через Active Record
+    - title: Кеш и фоновая работа
+      reason: Отделяем быстрый HTTP-ответ от медленной задачи и кешируем дорогую сводку только после измерения.
+      nodes:
+        - id: client
+          label: React в браузере
+          detail: Загружает данные, показывает состояния запроса и сохраняет ввод пользователя.
+        - id: proxy
+          label: Обратный прокси
+          detail: Принимает публичный HTTP-трафик и маршрутизирует запросы.
+        - id: rails
+          label: Rails
+          detail: Сопоставляет маршрут, проверяет права и формирует ответ.
+        - id: postgresql
+          label: PostgreSQL
+          detail: Хранит задачи и применяет ограничения целостности.
+        - id: redis
+          label: Redis
+          detail: Хранит краткоживущие производные данные.
+        - id: queue
+          label: Очередь заданий
+          detail: Принимает задания согласно выбранному адаптеру.
+        - id: worker
+          label: Фоновый обработчик
+          detail: Забирает сообщения из очереди и выполняет работу независимо от HTTP-запроса.
+      edges:
+        - from: client
+          to: proxy
+          label: HTTPS и JSON
+        - from: proxy
+          to: rails
+          label: HTTP
+        - from: rails
+          to: postgresql
+          label: SQL через Active Record
+        - from: rails
+          to: redis
+          label: Кеш сводки
+        - from: rails
+          to: queue
+          label: Постановка задания
+        - from: queue
+          to: worker
+          label: Получение задания
+        - from: worker
+          to: postgresql
+          label: Чтение данных

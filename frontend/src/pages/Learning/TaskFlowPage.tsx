@@ -9,6 +9,7 @@ import type { Milestone, MilestoneProgress } from "../../store/types";
 
 import styles from "./Learning.module.scss";
 
+import { useFragmentTarget } from "../../hooks/useFragmentTarget";
 import { useLoad } from "../../hooks/useLoad";
 import { useSubmit } from "../../hooks/useSubmit";
 import { useAppDispatch } from "../../store";
@@ -20,6 +21,8 @@ import { updateMilestoneProgress } from "../../store/slices/learningSlice/api/up
 export const TaskFlowPage = () => {
   const dispatch = useAppDispatch();
   const { data, error } = useLoad(useCallback(() => dispatch(fetchTaskflow()), [dispatch]));
+
+  useFragmentTarget(Boolean(data));
 
   return (
     <div className={styles.content}>
@@ -76,6 +79,8 @@ const MilestoneCard = ({ milestone }: { milestone: Milestone }) => {
 
   return (
     <section
+      id={`milestone-${current.slug}`}
+      tabIndex={-1}
       className={styles.surface}
       aria-labelledby={`milestone-${current.slug}`}
     >

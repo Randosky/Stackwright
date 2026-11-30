@@ -16,6 +16,7 @@ module Content
       export_topics
       export_roadmaps
       export_milestones
+      export_explore
       root
     end
 
@@ -23,8 +24,7 @@ module Content
       attr_reader :root, :only
 
       def selected?(kind, slug)
-        list = only[kind]
-        list.blank? || list.include?(slug)
+        only.empty? || Array(only[kind]).include?(slug)
       end
 
       def export_directions
@@ -104,6 +104,21 @@ module Content
             "checksum" => revision.checksum,
             "based_on_checksum" => revision.base_checksum
           })
+        end
+      end
+
+      def export_explore
+        ExploreItem.find_each do |item|
+          next unless selected?("explore", item.slug)
+
+          revision = item.draft_revision || item.published_revision
+          next unless revision
+
+          based_on = item.published_revision&.checksum || revision.base_checksum
+          write_yaml("explore/#{item.slug}.yaml", revision.content_payload.merge(
+            "checksum" => revision.checksum,
+            "based_on_checksum" => based_on
+          ))
         end
       end
 

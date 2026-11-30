@@ -1,0 +1,6 @@
+slug: react-request-race
+direction: frontend
+title: Гонки запросов в React
+level: practical
+change_summary: Добавлена тема «Гонки запросов в React».
+significance: addition

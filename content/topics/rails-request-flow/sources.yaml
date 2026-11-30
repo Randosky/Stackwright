@@ -1,0 +1,18 @@
+- url: https://guides.rubyonrails.org/v8.1/getting_started.html
+  title: Rails Guides 8.1. Getting Started
+  description: Запуск приложения и структура Rails.
+  kind: required
+  language: en
+  checked_on: '2026-11-30'
+- url: https://guides.rubyonrails.org/v8.1/routing.html
+  title: Rails Guides 8.1. Routing
+  description: Ресурсы, ограничения контроллеров и поиск маршрута.
+  kind: required
+  language: en
+  checked_on: '2026-11-30'
+- url: https://guides.rubyonrails.org/v8.1/action_controller_overview.html
+  title: Rails Guides 8.1. Action Controller
+  description: Параметры, действия и формирование HTTP-ответа.
+  kind: required
+  language: en
+  checked_on: '2026-11-30'

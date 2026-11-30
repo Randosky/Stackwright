@@ -1,0 +1,6 @@
+slug: active-record-preload
+direction: backend
+title: Предзагрузка связей Active Record
+level: practical
+change_summary: Добавлена тема «Предзагрузка связей Active Record».
+significance: addition

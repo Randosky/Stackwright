@@ -7,6 +7,7 @@ import { learningText, levelLabels } from "./learning.config";
 
 import styles from "./Learning.module.scss";
 
+import { useFragmentTarget } from "../../hooks/useFragmentTarget";
 import { useLoad } from "../../hooks/useLoad";
 import { useAppDispatch, useAppSelector } from "../../store";
 import { fetchTopic } from "../../store/slices/catalogSlice/api/fetchTopic";
@@ -21,6 +22,8 @@ const TopicContent = ({ id }: { id: number }) => {
   const personal = useAppSelector(selectLearningStates);
   const { data: topic, error } = useLoad(useCallback(() => dispatch(fetchTopic(id)), [dispatch, id]));
   const progress = useLoad(useCallback(() => dispatch(fetchLearningStates()), [dispatch]));
+
+  useFragmentTarget(Boolean(topic));
 
   if (error)
     return (

@@ -1,0 +1,42 @@
+slug: compose-readiness
+kind: simulation
+title: Запуск и готовность в Compose
+summary: Различи запущенный процесс и зависимость, готовую принять подключение.
+body: |
+  Сценарий использует `depends_on` с `condition: service_healthy`. Проверка готовности запускается внутри контейнера БД. Проверь обе ветки и посмотри, как меняется запуск Rails.
+related:
+  - readiness-check
+  - lab-db-startup
+  - taskflow-evolution
+data:
+  initial: starting
+  states:
+    - id: starting
+      title: Контейнер PostgreSQL запущен
+      detail: PostgreSQL инициализирует каталог данных.
+      values:
+        Состояние процесса: running
+        Готовность: starting
+      actions:
+        - label: Проверка успешна
+          target: healthy
+        - label: Проверки исчерпали попытки
+          target: unhealthy
+    - id: healthy
+      title: База готова
+      detail: Условие зависимости выполнено, Compose может запустить Rails.
+      values:
+        Готовность: healthy
+        Rails: разрешён запуск
+      actions:
+        - label: Вернуться к началу
+          target: starting
+    - id: unhealthy
+      title: База не готова
+      detail: Сначала проверь журнал БД и параметры healthcheck. Compose не должен запускать сервис, ожидающий service_healthy.
+      values:
+        Готовность: unhealthy
+        Rails: ожидает готовность при запуске
+      actions:
+        - label: Вернуться к началу
+          target: starting

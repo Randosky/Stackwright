@@ -1,0 +1,17 @@
+slug: history-rails-defaults
+kind: history
+title: Как Rails меняет настройки по умолчанию
+summary: Отдельный шаг обновления версии и поведения приложения.
+body: |
+  Новые Rails-приложения берут актуальные значения по умолчанию. У существующей системы версия гема и `config.load_defaults` могут отставать друг от друга. Rails предоставляет поэтапный путь обновления, чтобы команды сначала подтвердили совместимость, а затем проверили различия поведения.
+related:
+  - taskflow-evolution
+  - active-record-loading
+data:
+  aliases:
+    - load_defaults
+    - обновление Rails
+  sources:
+    - https://guides.rubyonrails.org/v8.1/upgrading_ruby_on_rails.html
+    - https://guides.rubyonrails.org/v8.1/8_0_release_notes.html
+    - https://rubyonrails.org/maintenance

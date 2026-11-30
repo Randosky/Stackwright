@@ -16,6 +16,13 @@ namespace :content do
     puts "Импорт завершён"
   end
 
+  desc "Опубликовать черновики из content/"
+  task publish: :environment do
+    puts "Опубликовано редакций: #{Content::Publisher.call}"
+  rescue Content::ImportError, ActiveRecord::RecordInvalid => error
+    abort error.message
+  end
+
   desc "Экспортировать образовательный контент в content/"
   task export: :environment do
     Content::Exporter.call

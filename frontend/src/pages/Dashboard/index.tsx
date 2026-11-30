@@ -22,7 +22,23 @@ const labels = {
   bookmarks: "Тем в закладках",
   recommendations: "Что дальше",
   review: "Повторить сегодня",
+  explore: "Практикум и база знаний",
 };
+
+const practiceLinks = [
+  {
+    path: "/explore/simulation",
+    title: "Симуляторы",
+    detail: "Пройдите путь запроса и сравните, как система отвечает на сбой.",
+  },
+  { path: "/explore/lab", title: "Лаборатории", detail: "Найдите причину ошибки по логам и проверьте гипотезу." },
+  { path: "/explore/graph", title: "Карта знаний", detail: "Проследите связи между понятиями и откройте примеры." },
+  {
+    path: "/sandbox",
+    title: "Песочница JavaScript",
+    detail: "Измените короткую программу и сразу посмотрите результат.",
+  },
+];
 
 /** Показывает сводку обучения и недавнюю изучаемую тему пользователя. */
 export const Dashboard = () => {
@@ -82,6 +98,25 @@ export const Dashboard = () => {
           <Link to={`/topics/${recent.topicId}`}>{recent.title}</Link>
         </div>
       )}
+      <section
+        className={styles.practice}
+        aria-labelledby="dashboard-practice"
+      >
+        <h2 id="dashboard-practice">{labels.explore}</h2>
+        <ul className={styles.practiceGrid}>
+          {practiceLinks.map(({ path, title, detail }) => (
+            <li key={path}>
+              <Link
+                to={path}
+                className={styles.practiceLink}
+              >
+                <strong>{title}</strong>
+                <span>{detail}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
     </section>
   );
 };

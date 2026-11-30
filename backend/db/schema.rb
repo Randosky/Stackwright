@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_29_200000) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_30_000000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -55,6 +55,37 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_200000) do
     t.check_constraint "hint_level >= 0 AND hint_level <= 6", name: "exercise_attempts_hint_level"
   end
 
+  create_table "explore_items", force: :cascade do |t|
+    t.string "slug", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["slug"], name: "index_explore_items_on_slug", unique: true
+  end
+
+  create_table "explore_revisions", force: :cascade do |t|
+    t.bigint "explore_item_id", null: false
+    t.bigint "author_id", null: false
+    t.integer "number", null: false
+    t.string "kind", null: false
+    t.string "title", null: false
+    t.text "summary", null: false
+    t.text "body", null: false
+    t.jsonb "related", default: [], null: false
+    t.jsonb "data", default: {}, null: false
+    t.string "origin", default: "import", null: false
+    t.string "checksum", null: false
+    t.string "base_checksum"
+    t.datetime "published_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index "to_tsvector('simple'::regconfig, (((((((title)::text || ' '::text) || summary) || ' '::text) || body) || ' '::text) || (data)::text))", name: "explore_published_search", where: "(published_at IS NOT NULL)", using: :gin
+    t.index ["author_id"], name: "index_explore_revisions_on_author_id"
+    t.index ["explore_item_id", "number"], name: "index_explore_revisions_on_explore_item_id_and_number", unique: true
+    t.index ["explore_item_id"], name: "explore_one_draft", unique: true, where: "(published_at IS NULL)"
+    t.index ["explore_item_id"], name: "index_explore_revisions_on_explore_item_id"
+    t.check_constraint "kind::text = ANY (ARRAY['simulation'::character varying, 'lab'::character varying, 'architecture'::character varying, 'term'::character varying, 'history'::character varying]::text[])", name: "explore_revisions_valid_kind"
+  end
+
   create_table "learning_directions", force: :cascade do |t|
     t.string "title", null: false
     t.text "description", default: "", null: false
@@ -81,7 +112,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_200000) do
     t.index ["user_id", "milestone_id"], name: "index_milestone_progress_on_user_and_milestone", unique: true
     t.index ["user_id"], name: "index_milestone_progresses_on_user_id"
     t.check_constraint "hint_level >= 0 AND hint_level <= 6", name: "milestone_progresses_hint_level"
-    t.check_constraint "status::text = ANY (ARRAY['not_started'::character varying, 'in_progress'::character varying, 'done'::character varying]::text[])", name: "milestone_progresses_status"
+    t.check_constraint "status::text = ANY (ARRAY['not_started'::character varying::text, 'in_progress'::character varying::text, 'done'::character varying::text])", name: "milestone_progresses_status"
   end
 
   create_table "milestone_revisions", force: :cascade do |t|
@@ -111,7 +142,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_200000) do
     t.index ["milestone_id", "number"], name: "index_milestone_revisions_on_milestone_id_and_number", unique: true
     t.index ["milestone_id"], name: "index_milestone_revisions_on_milestone_id"
     t.index ["milestone_id"], name: "milestone_one_draft", unique: true, where: "(published_at IS NULL)"
-    t.check_constraint "origin::text = ANY (ARRAY['panel'::character varying, 'import'::character varying]::text[])", name: "milestone_revisions_origin"
+    t.check_constraint "origin::text = ANY (ARRAY['panel'::character varying::text, 'import'::character varying::text])", name: "milestone_revisions_origin"
   end
 
   create_table "milestones", force: :cascade do |t|
@@ -154,7 +185,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_200000) do
     t.index ["roadmap_id", "number"], name: "index_roadmap_revisions_on_roadmap_id_and_number", unique: true
     t.index ["roadmap_id"], name: "index_roadmap_revisions_on_roadmap_id"
     t.index ["roadmap_id"], name: "roadmap_one_draft", unique: true, where: "(published_at IS NULL)"
-    t.check_constraint "origin::text = ANY (ARRAY['panel'::character varying, 'import'::character varying]::text[])", name: "roadmap_revisions_origin"
+    t.check_constraint "origin::text = ANY (ARRAY['panel'::character varying::text, 'import'::character varying::text])", name: "roadmap_revisions_origin"
   end
 
   create_table "roadmaps", force: :cascade do |t|
@@ -242,7 +273,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_200000) do
     t.index ["topic_id", "number"], name: "index_topic_revisions_on_topic_id_and_number", unique: true
     t.index ["topic_id"], name: "index_topic_revisions_on_topic_id"
     t.index ["topic_id"], name: "topic_one_draft", unique: true, where: "(published_at IS NULL)"
-    t.check_constraint "origin::text = ANY (ARRAY['panel'::character varying, 'import'::character varying]::text[])", name: "topic_revisions_origin"
+    t.check_constraint "origin::text = ANY (ARRAY['panel'::character varying::text, 'import'::character varying::text])", name: "topic_revisions_origin"
   end
 
   create_table "topics", force: :cascade do |t|
@@ -275,6 +306,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_200000) do
   add_foreign_key "exercise_attempts", "topic_revisions"
   add_foreign_key "exercise_attempts", "topics"
   add_foreign_key "exercise_attempts", "users"
+  add_foreign_key "explore_revisions", "explore_items"
+  add_foreign_key "explore_revisions", "users", column: "author_id"
   add_foreign_key "milestone_progresses", "milestone_revisions"
   add_foreign_key "milestone_progresses", "milestones"
   add_foreign_key "milestone_progresses", "users"

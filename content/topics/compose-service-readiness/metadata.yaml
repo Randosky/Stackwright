@@ -1,0 +1,6 @@
+slug: compose-service-readiness
+direction: devops
+title: Готовность сервисов Docker Compose
+level: practical
+change_summary: Добавлена тема «Готовность сервисов Docker Compose».
+significance: addition

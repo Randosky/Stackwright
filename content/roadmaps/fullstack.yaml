@@ -1,12 +1,43 @@
 slug: fullstack
 direction: backend
 title: Путь во Fullstack
-description: >
-  Рекомендуемый маршрут от устройства HTTP к собственному приложению TaskFlow.
-  Знакомые frontend-темы можно отмечать как уже известные и возвращаться к ним
-  позже. Порядок помогает, но не закрывает материалы.
+description: Рекомендуемый маршрут TaskFlow от сообщения HTTP до хранения, интерфейса и запуска зависимостей. Знакомые
+  темы можно отмечать как уже известные.
 topics:
   - http-messages
-edges: []
-change_summary: Первая опубликованная тема маршрута — сообщение HTTP.
+  - rails-request-flow
+  - active-record-preload
+  - postgresql-query-plans
+  - redis-cache-aside
+  - browser-event-loop
+  - react-request-race
+  - compose-service-readiness
+  - hash-tables-and-map
+edges:
+  - from: http-messages
+    to: rails-request-flow
+    kind: required
+  - from: rails-request-flow
+    to: active-record-preload
+    kind: required
+  - from: active-record-preload
+    to: postgresql-query-plans
+    kind: required
+  - from: postgresql-query-plans
+    to: redis-cache-aside
+    kind: required
+  - from: browser-event-loop
+    to: react-request-race
+    kind: required
+  - from: http-messages
+    to: react-request-race
+    kind: required
+  - from: http-messages
+    to: compose-service-readiness
+    kind: required
+  - from: hash-tables-and-map
+    to: react-request-race
+    kind: related
+change_summary: После HTTP добавлены Rails, работа с данными, интерфейс и запуск зависимостей.
 significance: addition
+based_on_checksum: 86b13ca2cb8fc11fc317569764f8d834656083cff5831c8b743198a4d293c511

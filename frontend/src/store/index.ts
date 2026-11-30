@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 
 import { adminReducer } from "./slices/adminSlice";
 import { catalogReducer } from "./slices/catalogSlice";
+import { exploreReducer } from "./slices/exploreSlice";
 import { learningReducer } from "./slices/learningSlice";
 import { sessionReducer } from "./slices/sessionSlice";
 import { welcomeReducer } from "./slices/welcomeSlice";
@@ -13,6 +14,7 @@ export const store = configureStore({
     session: sessionReducer,
     catalog: catalogReducer,
     learning: learningReducer,
+    explore: exploreReducer,
     admin: adminReducer,
   },
 });

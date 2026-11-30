@@ -1,0 +1,18 @@
+- url: https://docs.docker.com/compose/how-tos/startup-order/
+  title: Docker Docs. Control startup and shutdown order
+  description: Условия service_started и service_healthy.
+  kind: required
+  language: en
+  checked_on: '2026-11-30'
+- url: https://docs.docker.com/compose/how-tos/networking/
+  title: Docker Docs. Networking in Compose
+  description: Сети, имена сервисов и внутренние порты.
+  kind: required
+  language: en
+  checked_on: '2026-11-30'
+- url: https://docs.docker.com/compose/how-tos/environment-variables/set-environment-variables/
+  title: Docker Docs. Set environment variables
+  description: Передача параметров в контейнеры.
+  kind: required
+  language: en
+  checked_on: '2026-11-30'

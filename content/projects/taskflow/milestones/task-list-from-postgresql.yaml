@@ -1,0 +1,39 @@
+slug: task-list-from-postgresql
+title: Список задач из PostgreSQL
+description: Провести чтение списка по контракту HTTP через Rails до сохранённых задач в базе.
+topic_slugs:
+  - http-messages
+  - rails-request-flow
+  - active-record-preload
+  - postgresql-query-plans
+knowledge:
+  - Маршрут Rails вызывает действие контроллера.
+  - Условие области видимости важнее формата ответа.
+  - SQL-журнал помогает отличить один медленный запрос от десятков повторяющихся.
+requirements: Добавь PostgreSQL и чтение списка своего пользователя. Верни JSON-массив задач и проверь работу на
+  пустом и заполненном списке.
+acceptance:
+  - id: stored-list
+    text: GET /tasks возвращает 200 и сохранённые задачи текущего пользователя.
+  - id: empty-list
+    text: У пользователя без задач API возвращает 200 и [].
+  - id: scope-list
+    text: В ответе нет задач другого пользователя.
+testing_notes: Покрой контракт request-тестом. В тестовых данных создай два аккаунта и задачи каждого.
+checklist:
+  - id: database
+    text: Прочитал задачи из PostgreSQL.
+  - id: request-test
+    text: Проверил пустой список и изоляцию тестом.
+hints:
+  - level: 1
+    body: Сначала оставь неизменным ожидаемый JSON.
+  - level: 2
+    body: Строй отношение от текущего пользователя, а не от всех задач.
+reference: 'В учебном контроллере после проверки сеанса: render json: current_user.tasks.order(:id).select(:id,
+  :title).'
+source_urls:
+  - https://guides.rubyonrails.org/v8.1/routing.html
+  - https://guides.rubyonrails.org/v8.1/active_record_querying.html
+change_summary: Добавлена вторая контрольная точка HTTP и хранилища.
+significance: addition

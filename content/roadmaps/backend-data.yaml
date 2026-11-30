@@ -1,0 +1,21 @@
+slug: backend-data
+direction: backend
+title: Данные из Rails до Redis
+description: Измерь SQL, прочитай план PostgreSQL и обоснуй подключение кеша.
+topics:
+  - rails-request-flow
+  - active-record-preload
+  - postgresql-query-plans
+  - redis-cache-aside
+edges:
+  - from: rails-request-flow
+    to: active-record-preload
+    kind: required
+  - from: active-record-preload
+    to: postgresql-query-plans
+    kind: required
+  - from: postgresql-query-plans
+    to: redis-cache-aside
+    kind: required
+change_summary: Добавлено направление практических измерений Active Record, PostgreSQL и Redis.
+significance: addition

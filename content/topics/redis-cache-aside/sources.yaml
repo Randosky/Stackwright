@@ -1,0 +1,18 @@
+- url: https://redis.io/docs/latest/commands/get/
+  title: Redis. GET
+  description: Ответ при чтении существующего и отсутствующего ключа.
+  kind: required
+  language: en
+  checked_on: '2026-11-30'
+- url: https://redis.io/docs/latest/commands/set/
+  title: Redis. SET
+  description: Выставление значения с EX и другими вариантами срока жизни.
+  kind: required
+  language: en
+  checked_on: '2026-11-30'
+- url: https://redis.io/docs/latest/commands/expire/
+  title: Redis. EXPIRE
+  description: Истечение, изменение срока и семантика удаления.
+  kind: required
+  language: en
+  checked_on: '2026-11-30'

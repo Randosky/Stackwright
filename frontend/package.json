@@ -10,6 +10,7 @@
   "scripts": {
     "dev": "vite",
     "typecheck": "tsc --noEmit",
+    "test:sandbox": "node --test test/sandbox.test.mjs",
     "build": "yarn typecheck && vite build",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
@@ -23,7 +24,8 @@
     "react-dom": "19.3.1",
     "react-redux": "^9.0.0",
     "react-router": "^8.4.0",
-    "react-markdown": "^10.1.0"
+    "react-markdown": "^10.1.0",
+    "acorn": "^8.16.0"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",

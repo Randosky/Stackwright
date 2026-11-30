@@ -1,0 +1,16 @@
+slug: sql-query-plan
+kind: term
+title: План запроса
+summary: Дерево операций, которыми PostgreSQL собирается получить строки.
+body: |
+  План может содержать сканирование таблицы или индекса, фильтрацию, сортировку и соединения. `EXPLAIN` показывает оценки, а `EXPLAIN ANALYZE` исполняет запрос и показывает фактическое поведение.
+related:
+  - postgresql-explain
+  - n-plus-one
+  - atomic-update
+data:
+  aliases:
+    - EXPLAIN
+    - query plan
+  sources:
+    - https://www.postgresql.org/docs/18/using-explain.html

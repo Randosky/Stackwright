@@ -3,7 +3,8 @@ module Content
     def self.call(root: Content::Root.path)
       package = Package.load(root)
       {
-        entries: direction_entries(package) + topic_entries(package) + roadmap_entries(package) + milestone_entries(package)
+        entries: direction_entries(package) + topic_entries(package) + roadmap_entries(package) +
+          milestone_entries(package) + explore_entries(package)
       }
     end
 
@@ -29,6 +30,17 @@ module Content
       known = package.milestones.map(&:slug)
       entries = package.milestones.map { |record| entry("milestone", record.slug, milestone_state(record)) }
       entries + database_only("milestone", known, Milestone.pluck(:slug))
+    end
+
+    def self.explore_entries(package)
+      known = package.explore.map(&:slug)
+      records = ExploreItem.where(slug: known).index_by(&:slug)
+      entries = package.explore.map do |item|
+        record = records[item.slug]
+        state = record ? classify(record, item.content_checksum, item.based_on_checksum) : "new"
+        entry("explore", item.slug, state)
+      end
+      entries + database_only("explore", known, ExploreItem.pluck(:slug))
     end
 
     def self.entry(kind, slug, state)
@@ -92,7 +104,7 @@ module Content
       "update"
     end
 
-    private_class_method :direction_entries, :topic_entries, :roadmap_entries, :milestone_entries, :entry,
+    private_class_method :direction_entries, :topic_entries, :roadmap_entries, :milestone_entries, :explore_entries, :entry,
       :database_only, :direction_state, :topic_state, :roadmap_state, :milestone_state, :classify
   end
 end

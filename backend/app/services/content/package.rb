@@ -14,7 +14,17 @@ module Content
       :checklist, :hints, :reference, :source_urls, :change_summary, :significance, :based_on_checksum, :checksum
     )
 
-    attr_reader :root, :directions, :topics, :roadmaps, :milestones, :problems
+    ExploreRecord = Data.define(:slug, :kind, :title, :summary, :body, :related, :data, :checksum, :based_on_checksum) do
+      def content_payload
+        to_h.except(:checksum, :based_on_checksum).stringify_keys
+      end
+
+      def content_checksum
+        Content::Checksum.hex(content_payload)
+      end
+    end
+
+    attr_reader :root, :directions, :topics, :roadmaps, :milestones, :explore, :problems
 
     def initialize(root)
       @root = Pathname(root)
@@ -22,6 +32,7 @@ module Content
       @topics = []
       @roadmaps = []
       @milestones = []
+      @explore = []
       @problems = []
     end
 
@@ -39,6 +50,7 @@ module Content
       load_topics
       load_records("roadmaps", "*.yaml") { |data, _path| add_roadmap(data) }
       load_records("projects/taskflow/milestones", "*.yaml") { |data, _path| add_milestone(data) }
+      load_records("explore", "*.yaml") { |data, path| add_explore(data, path) }
       self
     end
 
@@ -123,6 +135,14 @@ module Content
         )
       end
 
+      def add_explore(data, path)
+        defaults = ExploreRecord.members.index_with(nil).merge(related: [])
+        attributes = data.slice(*ExploreRecord.members.map(&:to_s)).symbolize_keys
+        record = ExploreRecord.new(**defaults.merge(attributes))
+        problems << "#{path}: имя файла и slug не совпадают" unless File.basename(path, ".yaml") == record.slug
+        explore << record
+      end
+
       def load_records(directory, pattern)
         folder = root.join(directory)
         return unless folder.directory?
@@ -130,7 +150,11 @@ module Content
         Dir.glob(folder.join(pattern)).sort.each do |file|
           relative = Pathname(file).relative_path_from(root).to_s
           data = read_yaml(relative)
-          yield data, relative if data.is_a?(Hash)
+          if data.is_a?(Hash)
+            yield data, relative
+          else
+            problems << "#{relative}: ожидался объект YAML"
+          end
         end
       end
 
@@ -154,7 +178,7 @@ module Content
         return nil unless file
 
         YAML.safe_load(File.read(file, encoding: "UTF-8"), permitted_classes: [], aliases: false)
-      rescue Psych::SyntaxError => error
+      rescue Psych::Exception => error
         problems << "#{relative}: #{error.message}"
         nil
       end

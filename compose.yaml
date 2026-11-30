@@ -27,6 +27,7 @@ services:
       APP_ALLOWED_HOSTS: "${STACKWRIGHT_BIND_IP:-127.0.0.1},${STACKWRIGHT_ALLOWED_HOSTS:-}"
       DATABASE_PASSWORD: ${STACKWRIGHT_DEV_DB_PASSWORD:-stackwright-local-dev}
       HOME: /tmp
+      PIDFILE: /tmp/stackwright-rails.pid
       VITE_DEV_PORT: ${STACKWRIGHT_VITE_PORT:-${STACKWRIGHT_DEV_PORT:-5173}}
     depends_on:
       db:

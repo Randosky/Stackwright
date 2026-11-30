@@ -31,3 +31,35 @@
 .recent {
   margin-top: var(--space-5);
 }
+
+.practice {
+  margin-top: var(--space-5);
+}
+
+.practiceGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.practiceLink {
+  display: grid;
+  height: 100%;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  text-decoration: none;
+
+  &:hover {
+    border-color: var(--color-accent);
+  }
+
+  span {
+    color: var(--color-muted);
+  }
+}

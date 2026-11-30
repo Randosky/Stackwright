@@ -1,0 +1,52 @@
+.board {
+  display: grid;
+  gap: var(--space-3);
+
+  @media (min-width: 62rem) {
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.8fr);
+  }
+}
+
+.stack {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+
+  p {
+    margin: 0;
+  }
+}
+
+.evidence {
+  padding: var(--space-1) 0;
+  border-top: 1px solid var(--color-border);
+
+  summary {
+    padding-block: var(--space-1);
+    cursor: pointer;
+    font-weight: 650;
+  }
+}
+
+.choices {
+  display: grid;
+  gap: var(--space-2);
+
+  button {
+    text-align: left;
+  }
+}
+
+.feedback {
+  padding-left: var(--space-3);
+  border-left: 3px solid var(--color-ready);
+}
+
+.retry {
+  border-left-color: var(--color-unavailable);
+}
+
+.hypothesis {
+  display: grid;
+  gap: var(--space-1);
+}

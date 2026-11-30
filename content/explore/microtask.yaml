@@ -1,0 +1,16 @@
+slug: microtask
+kind: term
+title: Microtask
+summary: Короткая отложенная работа, выполняемая на контрольной точке очереди микрозадач.
+body: |
+  В браузере callback от уже выполненного Promise попадает в очередь микрозадач. Очередь обрабатывается после текущей работы, при пустом стеке, обычно до следующей задачи. Длинная цепочка микрозадач может задержать обработку ввода и отрисовку.
+related:
+  - event-loop-runtime
+  - lab-stale-response
+data:
+  aliases:
+    - микрозадача
+    - job
+  sources:
+    - https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide
+    - https://html.spec.whatwg.org/multipage/webappapis.html#event-loops

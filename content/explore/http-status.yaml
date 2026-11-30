@@ -1,0 +1,16 @@
+slug: http-status
+kind: term
+title: Код состояния HTTP
+summary: Число, описывающее результат обработки HTTP-запроса.
+body: |
+  При чтении списка задач пустой JSON-массив обычно сопровождается 200: ресурс доступен. Ответ 503 уместен при временной недоступности сервиса. Клиент должен различать результат HTTP и ошибку сети.
+related:
+  - http-lifecycle
+  - history-http
+  - readiness-check
+data:
+  aliases:
+    - HTTP status code
+    - код ответа
+  sources:
+    - https://www.rfc-editor.org/rfc/rfc9110.html

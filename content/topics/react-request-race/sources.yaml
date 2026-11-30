@@ -1,0 +1,18 @@
+- url: https://react.dev/reference/react/useEffect
+  title: React. useEffect
+  description: Очистка эффекта и предотвращение гонок при загрузке данных.
+  kind: required
+  language: en
+  checked_on: '2026-11-30'
+- url: https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch
+  title: MDN. Using the Fetch API
+  description: Проверка ответа и отмена запроса через signal.
+  kind: required
+  language: en
+  checked_on: '2026-11-30'
+- url: https://developer.mozilla.org/en-US/docs/Web/API/AbortController
+  title: MDN. AbortController
+  description: Интерфейс отмены сетевых операций.
+  kind: required
+  language: en
+  checked_on: '2026-11-30'

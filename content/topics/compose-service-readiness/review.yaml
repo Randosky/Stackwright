@@ -1,0 +1,3 @@
+- id: explain
+  kind: question
+  prompt: Чем сетевой адрес db отличается от localhost внутри Rails-контейнера?

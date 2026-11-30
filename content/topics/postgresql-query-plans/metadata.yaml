@@ -1,0 +1,6 @@
+slug: postgresql-query-plans
+direction: backend
+title: Чтение планов PostgreSQL
+level: internals
+change_summary: Добавлена тема «Чтение планов PostgreSQL».
+significance: addition

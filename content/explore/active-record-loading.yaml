@@ -1,0 +1,42 @@
+slug: active-record-loading
+kind: simulation
+title: Выборка ассоциаций Active Record
+summary: Сравни число запросов для трёх задач и их проектов.
+body: |
+  Приложение читает три задачи, каждая относится к своему проекту. При проходе по списку шаблон обращается к `task.project.name`. Предзагрузка `preload(:project)` отделяет запрос задач от запроса проектов. Счётчики относятся к этому примеру.
+related:
+  - n-plus-one
+  - lab-task-list-queries
+  - sql-query-plan
+data:
+  initial: relation
+  states:
+    - id: relation
+      title: Выборка задач
+      detail: Active Record построил отношение. SQL начнёт выполняться при загрузке результата.
+      values:
+        Задачи: '3'
+        Запросы: '0'
+      actions:
+        - label: Прочитать связи по одной
+          target: lazy
+        - label: Предзагрузить проекты
+          target: preloaded
+    - id: lazy
+      title: Ленивая загрузка
+      detail: После списка задач обращение к каждому ещё не загруженному проекту вызывает отдельный запрос.
+      values:
+        Запросы: '4'
+        Разбивка: 1 к tasks + 3 к projects
+      actions:
+        - label: Сравнить с предзагрузкой
+          target: preloaded
+    - id: preloaded
+      title: Пакетная загрузка
+      detail: Active Record загружает список, затем читает соответствующие проекты одним запросом с IN.
+      values:
+        Запросы: '2'
+        Разбивка: 1 к tasks + 1 к projects
+      actions:
+        - label: Повторить сравнение
+          target: relation

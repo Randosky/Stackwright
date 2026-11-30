@@ -1,0 +1,21 @@
+slug: rails-modern-legacy
+direction: backend
+title: Современный и унаследованный Rails
+description: Собери минимальное действие в Rails 8.1 и спланируй обновление приложения с Rails 7.2.
+topics:
+  - http-messages
+  - rails-request-flow
+  - active-record-preload
+  - rails-legacy-upgrades
+edges:
+  - from: http-messages
+    to: rails-request-flow
+    kind: required
+  - from: rails-request-flow
+    to: active-record-preload
+    kind: required
+  - from: rails-request-flow
+    to: rails-legacy-upgrades
+    kind: required
+change_summary: Добавлены маршруты изучения Rails 8.1 и обновления с 7.2.
+significance: addition

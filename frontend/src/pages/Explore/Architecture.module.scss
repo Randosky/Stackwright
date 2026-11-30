@@ -1,0 +1,30 @@
+.columnGrid {
+  display: grid;
+  gap: var(--space-3);
+
+  @media (min-width: 58rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.changes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: var(--space-3);
+
+  h3 {
+    margin: 0 0 var(--space-1);
+    font-size: 1rem;
+  }
+}
+
+.selection {
+  display: grid;
+  gap: var(--space-3);
+
+  label {
+    display: grid;
+    gap: var(--space-1);
+    max-width: 28rem;
+  }
+}

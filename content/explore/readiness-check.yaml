@@ -1,0 +1,16 @@
+slug: readiness-check
+kind: term
+title: Проверка готовности
+summary: Проверяет, что зависимость способна принять работу.
+body: |
+  Контейнер PostgreSQL может уже выполняться и ещё готовить каталог данных. Healthcheck с `pg_isready` проверяет приём подключений. Успешная проверка не подтверждает наличие таблиц приложения: это отдельная стадия подготовки схемы.
+related:
+  - compose-readiness
+  - lab-db-startup
+  - http-status
+data:
+  aliases:
+    - readiness
+    - healthcheck
+  sources:
+    - https://docs.docker.com/compose/how-tos/startup-order/
